@@ -56,7 +56,7 @@ namespace Shared.DFe.Danfe
             ((ReportPage)relatorio.FindObject("PgNfce")).RightMargin = configuracaoDanfeNfce.MargemDireita;
 
             var logomarcaEmitDefinida = configuracaoDanfeNfce.Logomarca != null && configuracaoDanfeNfce.Logomarca.Length > 0;
-            ((ReportTitleBand)relatorio.FindObject("rtbEmitLogo")).Visible = logomarcaEmitDefinida;
+            ((ReportTitleBand)relatorio.FindObject("rtbTitulo")).Visible = true;//logomarcaEmitDefinida;
             if (logomarcaEmitDefinida)
                 ((PictureObject)relatorio.FindObject("poEmitLogo")).SetImageData(configuracaoDanfeNfce.Logomarca);
 
