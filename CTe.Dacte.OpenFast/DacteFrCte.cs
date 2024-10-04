@@ -67,6 +67,10 @@ namespace CTe.Dacte.OpenFast
             }
 
             Configurar(config);
+
+            var logomarcaEmitDefinida = config.Logomarca != null && config.Logomarca.Length > 0;
+            if (logomarcaEmitDefinida)
+                Relatorio.SetParameterValue("Logo", config.Logomarca);
         }
 
         public void LoadReport(string arquivoRelatorio)
