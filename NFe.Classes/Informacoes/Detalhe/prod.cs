@@ -314,6 +314,8 @@ namespace NFe.Classes.Informacoes.Detalhe
         ///     <para>LA01 (comb) - Informações específicas para combustíveis líquidos e lubrificantes</para>
         /// </summary>
         [XmlElement("veicProd", typeof(veicProd))]
+        public veicProd veicProd { get; set; }
+
         [XmlElement("med", typeof(med))]
         [XmlElement("arma", typeof(arma))]
         [XmlElement("comb", typeof(comb))]
