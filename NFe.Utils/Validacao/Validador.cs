@@ -151,19 +151,6 @@ namespace NFe.Utils.Validacao
             return sb;
         }
 
-        private static bool ErroSchemaIgnorado(string message)
-        {
-            return
-                //Está errado o schema. Pois o certo é ser 20 o length e não 28 como está no schema envIECTE_v4.00xsd
-                (message.Contains("hashtentativaentrega") && message.Contains("o comprimento atual nao e igual")) ||
-
-                //erro de orgaoibge que duplicou em alguns xsds porem a receita federal veio a arrumar posteriormente, mesmo assim alguns não atualizam os xsds
-                //(mensagem em português ou em inglês, conforme os recursos do runtime)
-                (message.Contains("tcorgaoibge") && (message.Contains("ja foi declarado") || message.Contains("has already been declared")));
-
-                //no futuro adicionar novos aqui...
-        }
-
         private static StringBuilder ValidaXmlContraSchema(string stringXml, string arquivoSchema)
         {
             StringBuilder falhas = new StringBuilder();
@@ -182,24 +169,25 @@ namespace NFe.Utils.Validacao
                 XmlResolver = new XmlUrlResolver()
             };
 
-            // Erro de compilação do próprio xsd (ex.: TCOrgaoIBGE declarado no leiaute e no tiposBasico incluído):
-            // sem handler o XmlSchemaSet lança a exceção no Add, antes do filtro abaixo poder ignorá-la.
-            schemas.ValidationEventHandler += delegate (object sender, ValidationEventArgs args)
-            {
-                if (!ErroSchemaIgnorado(args.Message.ToLower().RemoverAcentos()))
-                    throw args.Exception;
-            };
-
             cfg.Schemas = schemas;
             // Quando carregar o eschema, especificar o namespace que ele valida
-            // e a localização do arquivo
+            // e a localização do arquivo 
             schemas.Add(null, arquivoSchema);
             // Especifica o tratamento de evento para os erros de validacao
             cfg.ValidationEventHandler += delegate (object sender, ValidationEventArgs args)
             {
                 string message = args.Message.ToLower().RemoverAcentos();
 
-                if (!ErroSchemaIgnorado(message))
+                if (!(
+
+                    //Está errado o schema. Pois o certo é ser 20 o length e não 28 como está no schema envIECTE_v4.00xsd
+                    (message.Contains("hashtentativaentrega") && message.Contains("o comprimento atual nao e igual")) ||
+
+                    //erro de orgaoibge que duplicou em alguns xsds porem a receita federal veio a arrumar posteriormente, mesmo assim alguns não atualizam os xsds
+                    (message.Contains("tcorgaoibge") && message.Contains("ja foi declarado"))
+
+                //no futuro adicionar novos aqui...
+                ))
                 {
                     falhas.AppendLine($"[{args.Severity}] - {message} {args.Exception?.Message} " +
                                         $"na linha {args.Exception.LineNumber} " +
