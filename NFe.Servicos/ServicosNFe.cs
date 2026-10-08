@@ -1356,9 +1356,20 @@ namespace NFe.Servicos
             }
 
             var retornoXmlString = retorno.OuterXml;
-            var retConsulta = new retConsCad().CarregarDeXmlString(retornoXmlString);
 
             SalvarArquivoXml(DateTime.Now.ParaDataHoraString() + "-cad.xml", retornoXmlString);
+
+            // Algumas SEFAZ devolvem códigos fora dos enums (ex.: contribuinte MEI em MG); sem travar a consulta,
+            // devolve o XML cru em RetornoCompletoStr e Retorno nulo para quem precisar ler direto.
+            retConsCad retConsulta;
+            try
+            {
+                retConsulta = new retConsCad().CarregarDeXmlString(retornoXmlString);
+            }
+            catch (InvalidOperationException)
+            {
+                return new RetornoNfeConsultaCadastro(pedConsulta.ObterXmlString(), retornoXmlString, retornoXmlString, null);
+            }
 
             return new RetornoNfeConsultaCadastro(pedConsulta.ObterXmlString(), retConsulta.ObterXmlString(),
                 retornoXmlString, retConsulta);
