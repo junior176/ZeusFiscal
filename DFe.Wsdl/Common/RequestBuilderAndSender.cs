@@ -73,7 +73,10 @@ namespace CTe.CTeOSDocumento.Common
             string tes = soapUtils.SendRequest(xmlEnvelop, configuration.CertificadoDigital, configuration.Url, configuration.TimeOut, actionUrn: actionUrn);
             xmlResult.LoadXml(tes);
 
-            return xmlResult.SelectSingleNode($"//*[local-name()='{responseElementName}']");
+            var resposta = xmlResult.SelectSingleNode($"//*[local-name()='{responseElementName}']");
+            if (resposta == null)
+                throw new System.Exception($"Resposta inesperada do webservice (sem {responseElementName}): " + (tes.Length > 1000 ? tes.Substring(0, 1000) : tes));
+            return resposta;
         }
     }
 }
