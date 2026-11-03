@@ -116,6 +116,12 @@ namespace CTe.Servicos.Factory
         {
             var url = UrlHelper.ObterUrlServico(configuracaoServico).CTeDistribuicaoDFe;
 
+            // A distribuição é do Ambiente Nacional e não depende do layout; as tabelas da 4.00 não trazem a URL.
+            if (string.IsNullOrEmpty(url))
+                url = (configuracaoServico ?? ConfiguracaoServico.Instancia).tpAmb == DFe.Classes.Flags.TipoAmbiente.Homologacao
+                    ? "https://hom1.cte.fazenda.gov.br/CTeDistribuicaoDFe/CTeDistribuicaoDFe.asmx"
+                    : "https://www1.cte.fazenda.gov.br/CTeDistribuicaoDFe/CTeDistribuicaoDFe.asmx";
+
             var configuracaoWsdl = CriaConfiguracao(url, configuracaoServico, certificado);
 
             return new CTeDistDFeInteresse(configuracaoWsdl);
