@@ -128,6 +128,7 @@ namespace NFe.Utils.Enderecos
             {
                 ServicoNFe.RecepcaoEventoCancelamentoEventoNFe,
                 ServicoNFe.RecepcaoEventoPagamentoIntegralNFe,
+                ServicoNFe.RecepcaoEventoAtualizacaoPrevisaoEntregaNFe,
                 ServicoNFe.RecepcaoEventoImportacaoAlcZfmNFe,
                 ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoNFe,
                 ServicoNFe.RecepcaoEventoApropriacaoCredPresumidoNFe,
@@ -1704,6 +1705,7 @@ namespace NFe.Utils.Enderecos
                     return cfgServico.VersaoRecepcaoEventoPerecimentoTransporte;
                 case ServicoNFe.RecepcaoEventoCancelamentoEventoNFe:
                 case ServicoNFe.RecepcaoEventoPagamentoIntegralNFe:
+                case ServicoNFe.RecepcaoEventoAtualizacaoPrevisaoEntregaNFe:
                 case ServicoNFe.RecepcaoEventoImportacaoAlcZfmNFe:
                 case ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoNFe:
                 case ServicoNFe.RecepcaoEventoApropriacaoCredPresumidoNFe:

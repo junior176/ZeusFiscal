@@ -242,6 +242,7 @@ namespace NFe.Servicos
 
                 case ServicoNFe.RecepcaoEventoCancelamentoEventoNFe:
                 case ServicoNFe.RecepcaoEventoPagamentoIntegralNFe:
+                case ServicoNFe.RecepcaoEventoAtualizacaoPrevisaoEntregaNFe:
                 case ServicoNFe.RecepcaoEventoImportacaoAlcZfmNFe:
                 case ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoNFe:
                 case ServicoNFe.RecepcaoEventoApropriacaoCredPresumidoNFe:

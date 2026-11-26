@@ -343,6 +343,20 @@ namespace NFe.Classes.Servicos.Evento
 
         #endregion
 
+        #region Atualização da Data de Previsão de Entrega (112150)
+
+        /// <summary>
+        /// P23 - Data da previsão de entrega ou disponibilização do bem. Formato: "AAAA-MM-DD".
+        /// </summary>
+        public string dPrevEntrega { get; set; }
+
+        public bool ShouldSerializedPrevEntrega()
+        {
+            return !string.IsNullOrEmpty(dPrevEntrega);
+        }
+
+        #endregion
+
         #region Importação em ALC/ZFM não convertida em isenção (112120)
 
         /// <summary>

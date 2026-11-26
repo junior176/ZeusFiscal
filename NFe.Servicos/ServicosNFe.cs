@@ -382,6 +382,7 @@ namespace NFe.Servicos
                 ServicoNFe.RecepcaoEventoPerecimentoTransporteNFe,
                 ServicoNFe.RecepcaoEventoCancelamentoEventoNFe,
                 ServicoNFe.RecepcaoEventoPagamentoIntegralNFe,
+                ServicoNFe.RecepcaoEventoAtualizacaoPrevisaoEntregaNFe,
                 ServicoNFe.RecepcaoEventoImportacaoAlcZfmNFe,
                 ServicoNFe.RecepcaoEventoFornecimentoNaoRealizadoNFe,
                 ServicoNFe.RecepcaoEventoApropriacaoCredPresumidoNFe,
@@ -1449,6 +1450,49 @@ namespace NFe.Servicos
         {
             var retorno = RecepcaoEvento(idlote, eventos, ServicoNFe.RecepcaoEventoPagamentoIntegralNFe, _cFgServico.VersaoRecepcaoEventoRTC, assinar);
             return retorno;
+        }
+
+        /// <summary>
+        /// Envia o evento "Atualização da Data de Previsão de Entrega" (112150), de autoria do emitente.
+        /// </summary>
+        public RetornoRecepcaoEvento RecepcaoEventoAtualizacaoPrevisaoEntrega(int idlote,
+            int sequenciaEvento, string cpfcnpj, string chaveNFe, DateTime dPrevEntrega,
+            Estado? ufAutor = null, string versaoAplicativo = null, DateTimeOffset? dhEvento = null)
+        {
+            var versaoServico =
+                ServicoNFe.RecepcaoEventoAtualizacaoPrevisaoEntregaNFe.VersaoServicoParaString(
+                    _cFgServico.VersaoRecepcaoEventoRTC);
+
+            var detEvento = new detEvento
+            {
+                versao = versaoServico,
+                descEvento = NFeTipoEvento.TeNfeAtualizacaoDataPrevisaoEntregaNFe.Descricao(),
+                cOrgaoAutor = ufAutor ?? _cFgServico.cUF,
+                tpAutor = TipoAutor.taEmpresaEmitente,
+                verAplic = versaoAplicativo ?? "1.0",
+                dPrevEntrega = dPrevEntrega.ToString("yyyy-MM-dd")
+            };
+
+            var infEvento = new infEventoEnv
+            {
+                cOrgao = Estado.SVRS,
+                tpAmb = _cFgServico.tpAmb,
+                chNFe = chaveNFe,
+                dhEvento = dhEvento ?? DateTime.Now,
+                tpEvento = NFeTipoEvento.TeNfeAtualizacaoDataPrevisaoEntregaNFe,
+                nSeqEvento = sequenciaEvento,
+                verEvento = versaoServico,
+                detEvento = detEvento
+            };
+
+            if (cpfcnpj.Length == 11)
+                infEvento.CPF = cpfcnpj;
+            else
+                infEvento.CNPJ = cpfcnpj;
+
+            var evento = new evento { versao = versaoServico, infEvento = infEvento };
+
+            return RecepcaoEvento(idlote, new List<evento> { evento }, ServicoNFe.RecepcaoEventoAtualizacaoPrevisaoEntregaNFe, _cFgServico.VersaoRecepcaoEventoRTC, true);
         }
 
         /// <summary>
