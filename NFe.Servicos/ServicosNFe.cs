@@ -388,6 +388,7 @@ namespace NFe.Servicos
                 ServicoNFe.RecepcaoEventoApropriacaoCredPresumidoNFe,
                 ServicoNFe.RecepcaoEventoPerecimentoTransporteAdquirenteNFe,
                 ServicoNFe.RecepcaoEventoAceiteDebitoNotaCreditoNFe,
+                ServicoNFe.RecepcaoEventoAceiteCreditoNotaDebitoNFe,
                 ServicoNFe.RecepcaoEventoImobilizacaoItemNFe,
                 ServicoNFe.RecepcaoEventoApropriacaoCreditoCombustivelNFe,
                 ServicoNFe.RecepcaoEventoApropriacaoCreditoBensServicosNFe,
@@ -1900,6 +1901,50 @@ namespace NFe.Servicos
         {
             var retorno = RecepcaoEvento(idlote, eventos, ServicoNFe.RecepcaoEventoAceiteDebitoNotaCreditoNFe, _cFgServico.VersaoRecepcaoEventoRTC, assinar);
             return retorno;
+        }
+
+        /// <summary>
+        /// Recepção do Evento de Aceite de crédito na apuração por emissão de nota de débito (211134, NT 2026.011)
+        /// </summary>
+        public RetornoRecepcaoEvento RecepcaoEventoAceiteCreditoNotaDebito(int idlote,
+            int sequenciaEvento, string cpfcnpj, string chaveNFe,
+            IndicadorAceitacao indAceitacao,
+            Estado? ufAutor = null, string versaoAplicativo = null, DateTimeOffset? dhEvento = null)
+        {
+            var versaoServico =
+                ServicoNFe.RecepcaoEventoAceiteCreditoNotaDebitoNFe.VersaoServicoParaString(
+                    _cFgServico.VersaoRecepcaoEventoRTC);
+
+            var detEvento = new detEvento
+            {
+                versao = versaoServico,
+                descEvento = NFeTipoEvento.TeNfeAceiteCreditoNotaDebitoNFe.Descricao(),
+                cOrgaoAutor = ufAutor ?? _cFgServico.cUF,
+                tpAutor = TipoAutor.taEmpresaDestinataria,
+                verAplic = versaoAplicativo ?? "1.0",
+                indAceitacao = indAceitacao
+            };
+
+            var infEvento = new infEventoEnv
+            {
+                cOrgao = Estado.SVRS,
+                tpAmb = _cFgServico.tpAmb,
+                chNFe = chaveNFe,
+                dhEvento = dhEvento ?? DateTime.Now,
+                tpEvento = NFeTipoEvento.TeNfeAceiteCreditoNotaDebitoNFe,
+                nSeqEvento = sequenciaEvento,
+                verEvento = versaoServico,
+                detEvento = detEvento
+            };
+
+            if (cpfcnpj.Length == 11)
+                infEvento.CPF = cpfcnpj;
+            else
+                infEvento.CNPJ = cpfcnpj;
+
+            var evento = new evento { versao = versaoServico, infEvento = infEvento };
+
+            return RecepcaoEvento(idlote, new List<evento> { evento }, ServicoNFe.RecepcaoEventoAceiteCreditoNotaDebitoNFe, _cFgServico.VersaoRecepcaoEventoRTC, true);
         }
 
         /// <summary>

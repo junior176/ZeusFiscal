@@ -256,6 +256,7 @@ namespace NFe.Servicos
                 case ServicoNFe.RecepcaoEventoApropriacaoCredPresumidoNFe:
                 case ServicoNFe.RecepcaoEventoPerecimentoTransporteAdquirenteNFe:
                 case ServicoNFe.RecepcaoEventoAceiteDebitoNotaCreditoNFe:
+                case ServicoNFe.RecepcaoEventoAceiteCreditoNotaDebitoNFe:
                 case ServicoNFe.RecepcaoEventoImobilizacaoItemNFe:
                 case ServicoNFe.RecepcaoEventoApropriacaoCreditoCombustivelNFe:
                 case ServicoNFe.RecepcaoEventoApropriacaoCreditoBensServicosNFe:

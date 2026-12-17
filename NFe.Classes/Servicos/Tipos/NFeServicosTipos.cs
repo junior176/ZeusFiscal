@@ -163,6 +163,11 @@ namespace NFe.Classes.Servicos.Tipos
         RecepcaoEventoAceiteDebitoNotaCreditoNFe,
 
         /// <summary>
+        ///     serviço destinado à recepção de mensagem do Evento de Aceite de crédito na apuração por emissão de nota de débito (211134)
+        /// </summary>
+        RecepcaoEventoAceiteCreditoNotaDebitoNFe,
+
+        /// <summary>
         ///     serviço destinado à recepção de mensagem do Evento de Imobilização de Item
         /// </summary>
         RecepcaoEventoImobilizacaoItemNFe,
@@ -248,6 +253,7 @@ namespace NFe.Classes.Servicos.Tipos
     ///     211120 - Destinação de item para consumo pessoal
     ///     211124 - Perecimento, perda, roubo ou furto durante o transporte contratado pelo adquirente
     ///     211128 - Aceite de débito na apuração por emissão de nota de crédito
+    ///     211134 - Aceite de crédito na apuração por emissão de nota de débito
     ///     211130 - Imobilização de Item
     ///     211140 - Solicitação de Apropriação de Crédito de Combustível
     ///     211150 - Solicitação de Apropriação de Crédito para bens e serviços que dependem de atividade do adquirente
@@ -408,6 +414,13 @@ namespace NFe.Classes.Servicos.Tipos
         [Description("Aceite de débito na apuração por emissão de nota de crédito")]
         [XmlEnum("211128")]
         TeNfeAceiteDebitoNotaCreditoNFe = 211128,
+
+        /// <summary>
+        /// 211134 - Aceite de crédito na apuração por emissão de nota de débito (NT 2026.011)
+        /// </summary>
+        [Description("Aceite de crédito na apuração por emissão de nota de débito")]
+        [XmlEnum("211134")]
+        TeNfeAceiteCreditoNotaDebitoNFe = 211134,
 
         /// <summary>
         /// 211130 - Imobilização de Item
