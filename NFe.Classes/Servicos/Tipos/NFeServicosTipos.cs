@@ -198,7 +198,7 @@ namespace NFe.Classes.Servicos.Tipos
         RecepcaoEventoManifestacaoFiscoTransfCredCBSNFe,
 
         /// <summary>
-        ///     serviço destinado à recepção de mensagem do Evento de Atualização da Data de Previsão de Entrega (112150)
+        ///     serviço destinado à recepção de mensagem do Evento de Atualização da Data de Previsão de Entrega
         /// </summary>
         RecepcaoEventoAtualizacaoPrevisaoEntregaNFe
     }

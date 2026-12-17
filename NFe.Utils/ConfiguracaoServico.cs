@@ -72,6 +72,13 @@ namespace NFe.Utils
         public ConfiguracaoCertificado Certificado { get; set; }
 
         /// <summary>
+        /// Direciona os servicos da NF-e modelo 55 do emitente sem IE, contribuinte
+        /// exclusivo do IBS/CBS, para a SVRS (NT 2026.007). Mantem cUF como a UF
+        /// do emitente para a chave de acesso e para o XML.
+        /// </summary>
+        public bool ContribuinteExclusivoIbsCbsSemIe { get; set; }
+
+        /// <summary>
         ///     Tempo máximo de espera pela resposta do webservice, em milisegundos
         /// </summary>
         public int TimeOut { get; set; }
@@ -318,7 +325,7 @@ namespace NFe.Utils
 
         /// <summary>
         ///     Versão do serviço RecepcaoEvento para os eventos da Reforma Tributária (NT 2025.002), códigos
-        ///     110001, 112110, 112120, 112140, 211110, 211124, 211128, 211130, 211140, 211150, 212110, 212120, 412120 e 412130
+        ///     110001, 112110, 112120, 112140, 112150, 211110, 211124, 211128, 211130, 211140, 211150, 212110, 212120, 412120 e 412130
         /// </summary>
         public VersaoServico VersaoRecepcaoEventoRTC
         {
